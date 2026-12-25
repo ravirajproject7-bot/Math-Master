@@ -1,11 +1,55 @@
-<div align="center">
+name: Build Math Master APK
 
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
+on:
+  workflow_dispatch:
+  push:
+    branches: [ "main" ]
 
-  <h1>Built with AI Studio</h2>
+jobs:
+  build:
+    runs-on: ubuntu-latest
 
-  <p>The fastest path from prompt to production with Gemini.</p>
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
 
-  <a href="https://aistudio.google.com/apps">Start building</a>
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
 
-</div>
+      - name: Setup Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - name: Install web dependencies & build
+        run: |
+          npm install --legacy-peer-deps
+          npm run build
+          if [ ! -f android/gradlew ]; then
+            npx cap add android || true
+          fi
+          npx cap sync android || true
+
+      - name: Build Debug APK
+        working-directory: android
+        run: |
+          if [ ! -f ./gradlew ]; then
+            sudo apt-get update -y && sudo apt-get install -y gradle
+            gradle wrapper --gradle-version 8.9 --distribution-type all || gradle wrapper
+          fi
+          if [ -f gradle/wrapper/gradle-wrapper.properties ]; then
+            sed -i 's|gradle-[0-9.]*-.*\.zip|gradle-8.9-all.zip|g' gradle/wrapper/gradle-wrapper.properties
+          fi
+          chmod +x ./gradlew
+          ./gradlew assembleDebug
+
+      - name: Upload APK Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: math-master-debug-apk
+          path: android/app/build/outputs/apk/debug/*.apk
+
+        
