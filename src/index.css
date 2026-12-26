@@ -1,0 +1,235 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Fredoka", "Noto Sans Gujarati", "Noto Sans Devanagari", "Outfit", ui-sans-serif, system-ui, sans-serif;
+  --font-body: "Outfit", "Noto Sans Gujarati", "Noto Sans Devanagari", ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    min-height: 100%;
+    min-height: 100dvh;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    background-color: #d8f1ff;
+    color: #17304d;
+    font-family: var(--font-body);
+    -webkit-tap-highlight-color: transparent;
+    overscroll-behavior-y: none;
+  }
+}
+
+.font-cartoon {
+  font-family: var(--font-display);
+}
+
+.touch-btn {
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.safe-top {
+  padding-top: max(env(safe-area-inset-top), 0.75rem);
+}
+
+.safe-bottom {
+  padding-bottom: max(env(safe-area-inset-bottom), 1rem);
+}
+
+.safe-x {
+  padding-left: max(env(safe-area-inset-left), 0.9rem);
+  padding-right: max(env(safe-area-inset-right), 0.9rem);
+}
+
+/* Tactile 3D cartoon toy card & button elevations */
+.toy-card {
+  background: rgba(255, 255, 255, 0.95);
+  border: 3px solid #ffffff;
+  box-shadow:
+    0 10px 0 rgba(29, 78, 137, 0.14),
+    0 18px 34px rgba(15, 52, 96, 0.14);
+}
+
+.toy-btn-3d {
+  transition: transform 110ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 110ms cubic-bezier(0.22, 1, 0.36, 1),
+    filter 110ms ease;
+}
+
+.toy-btn-3d:active:not(:disabled) {
+  transform: translateY(4px);
+}
+
+.toy-btn-3d:focus-visible {
+  outline: 4px solid #0284c7;
+  outline-offset: 2px;
+}
+
+/* Expressive title shadow */
+.title-cartoon-shadow {
+  text-shadow:
+    0 3px 0 #1e3a8a,
+    0 6px 14px rgba(15, 52, 96, 0.28);
+}
+
+/* Chintu character animations */
+@keyframes chintu-idle-float {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-6px) rotate(0.8deg);
+  }
+}
+
+@keyframes chintu-celebrate-jump {
+  0% {
+    transform: scale(1) translateY(0px) rotate(0deg);
+  }
+  18% {
+    transform: scale(1.07, 0.93) translateY(4px) rotate(-2deg);
+  }
+  40% {
+    transform: scale(0.98, 1.06) translateY(-16px) rotate(2.5deg);
+  }
+  60% {
+    transform: scale(1.05, 0.96) translateY(0px) rotate(-2deg);
+  }
+  78% {
+    transform: scale(1.01, 1.03) translateY(-8px) rotate(1.5deg);
+  }
+  100% {
+    transform: scale(1) translateY(0px) rotate(0deg);
+  }
+}
+
+@keyframes chintu-encourage-nod {
+  0% {
+    transform: translateX(0px) rotate(0deg);
+  }
+  25% {
+    transform: translateX(-5px) rotate(-2.5deg);
+  }
+  55% {
+    transform: translateX(5px) rotate(2.5deg);
+  }
+  80% {
+    transform: translateX(-2px) rotate(-1deg);
+  }
+  100% {
+    transform: translateX(0px) rotate(0deg);
+  }
+}
+
+@keyframes speech-pop {
+  0% {
+    opacity: 0;
+    transform: scale(0.85) translateY(8px);
+  }
+  70% {
+    opacity: 1;
+    transform: scale(1.03) translateY(-2px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0px);
+  }
+}
+
+@keyframes question-enter {
+  0% {
+    opacity: 0;
+    transform: translateY(12px) scale(0.96);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0px) scale(1);
+  }
+}
+
+@keyframes points-float {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, 0) scale(0.6);
+  }
+  25% {
+    opacity: 1;
+    transform: translate(-50%, -18px) scale(1.18);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -62px) scale(0.95);
+  }
+}
+
+@keyframes confetti-burst {
+  0% {
+    opacity: 1;
+    transform: translate(0, 0) rotate(0deg) scale(1);
+  }
+  80% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(var(--tx), var(--ty)) rotate(var(--rot)) scale(0.45);
+  }
+}
+
+@keyframes gentle-pulse-cta {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.028);
+  }
+}
+
+.animate-chintu-idle {
+  animation: chintu-idle-float 3.2s ease-in-out infinite;
+}
+
+.animate-chintu-happy {
+  animation: chintu-celebrate-jump 780ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-chintu-encourage {
+  animation: chintu-encourage-nod 520ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-speech-pop {
+  animation: speech-pop 280ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-question-enter {
+  animation: question-enter 260ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-points-float {
+  animation: points-float 900ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-confetti-piece {
+  animation: confetti-burst 950ms cubic-bezier(0.16, 0.84, 0.44, 1) forwards;
+}
+
+.animate-cta-ready {
+  animation: gentle-pulse-cta 1.6s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-chintu-idle,
+  .animate-chintu-happy,
+  .animate-chintu-encourage,
+  .animate-speech-pop,
+  .animate-question-enter,
+  .animate-points-float,
+  .animate-confetti-piece,
+  .animate-cta-ready {
+    animation: none !important;
+  }
+}
